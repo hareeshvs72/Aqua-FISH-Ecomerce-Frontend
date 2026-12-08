@@ -248,19 +248,19 @@ const Product = () => {
               {products.map((product) => (
                 <tr
                   key={product?._id}
-                  id={`product-row-${product.id}`}
+                  id={`product-row-${product._id}`}
                   className="product-row border-b border-slate-50 hover:bg-slate-50/50 transition-colors"
                 >
                   <td className="px-6 py-4">
                     <img
-                      src={product?.images?.[1]}
+                      src={product?.images?.[0] || ''}
                       alt={product.name}
                       className="w-12 h-12 rounded-xl object-cover bg-slate-100"
                     />
                   </td>
                   <td className="px-6 py-4">
                     <div className="font-bold text-slate-800">{product.name}</div>
-                    <div className="text-xs text-slate-400 font-mono">ID: AQ-{product.id}00</div>
+                    <div className="text-xs text-slate-400 font-mono">ID: AQ-{product._id?.slice(-6).toUpperCase()}</div>
                   </td>
                   <td className="px-6 py-4">
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100">
@@ -268,7 +268,7 @@ const Product = () => {
                     </span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <div className="font-bold text-slate-800">${product.price.toFixed(2)}</div>
+                    <div className="font-bold text-slate-800">${Number(product.price || 0).toFixed(2)}</div>
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex flex-col items-center">
@@ -349,7 +349,7 @@ const Product = () => {
       {/* Add Product Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <AddProduct setIsModalOpen={setIsModalOpen} />
+          <AddProduct setIsModalOpen={setIsModalOpen} onSuccess={getProducts} />
         </div>
       )}
       {/* edit Product Modal */}
